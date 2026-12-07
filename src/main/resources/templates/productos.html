@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administrar productos | M Y V CAKES</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+    <style>
+        .admin-contenedor {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .admin-titulo {
+            color: #874f59;
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .admin-descripcion {
+            color: #806b63;
+            margin-bottom: 30px;
+        }
+
+        .admin-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(90, 57, 48, 0.08);
+            margin-bottom: 35px;
+        }
+
+        .admin-panel h2 {
+            color: #874f59;
+            margin-bottom: 25px;
+        }
+
+        .formulario-producto {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            color: #654b43;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .campo input,
+        .campo textarea,
+        .campo select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #eadbd6;
+            border-radius: 9px;
+            background: #fffaf7;
+            color: #49352f;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .campo textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .campo input:focus,
+        .campo textarea:focus,
+        .campo select:focus {
+            outline: none;
+            border-color: #b87580;
+        }
+
+        .campo input[type="file"] {
+            cursor: pointer;
+        }
+
+        .ayuda {
+            color: #806b63;
+            font-size: 13px;
+            font-weight: normal;
+        }
+
+        .disponibilidad {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .disponibilidad input {
+            width: auto;
+        }
+
+        .mensaje {
+            background: #e8f5e9;
+            color: #28633b;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            background: #fdebea;
+            color: #9b3434;
+            padding: 14px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        .tabla-productos {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .tabla-productos th,
+        .tabla-productos td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #f0e5e0;
+        }
+
+        .tabla-productos th {
+            color: #874f59;
+            background: #fdf0ed;
+        }
+
+        .tabla-productos td {
+            color: #654b43;
+        }
+
+        .boton-eliminar {
+            background: #a94c4c;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .sin-productos {
+            text-align: center;
+            color: #806b63;
+            padding: 25px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #a45c68;
+            font-weight: 600;
+        }
+
+        @media (max-width: 650px) {
+            .formulario-producto {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+
+            .admin-panel {
+                padding: 20px;
+            }
+
+            .admin-titulo {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">M Y V CAKES</div>
+        <nav>
+            <a th:href="@{/}">Ver tienda</a>
+            <a th:href="@{/admin/productos}">Productos</a>
+        </nav>
+    </header>
+
+    <main class="admin-contenedor">
+
+        <a class="volver" th:href="@{/}">
+            ← Volver a la tienda
+        </a>
+
+        <h1 class="admin-titulo">Administración de productos</h1>
+
+        <p class="admin-descripcion">
+            Gestiona los productos que ofrece nuestra pastelería.
+        </p>
+
+        <div th:if="${mensaje}" class="mensaje" th:text="${mensaje}"></div>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+
+        <section class="admin-panel">
+
+            <h2>Registrar un nuevo producto</h2>
+
+            <form class="formulario-producto"
+                  th:action="@{/admin/productos/guardar}"
+                  th:object="${producto}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="campo">
+                    <label for="nombre">Nombre del producto</label>
+                    <input type="text"
+                           id="nombre"
+                           th:field="*{nombre}"
+                           placeholder="Ej. Torta de chocolate"
+                           maxlength="100"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria"
+                            th:field="*{categoria}"
+                            required>
+                        <option value="">Selecciona una categoría</option>
+                        <option value="Tortas">Tortas</option>
+                        <option value="Postres individuales">Postres individuales</option>
+                        <option value="Cupcakes">Cupcakes</option>
+                        <option value="Cheesecakes">Cheesecakes</option>
+                        <option value="Galletas y brownies">Galletas y brownies</option>
+                        <option value="Tres leches">Tres leches</option>
+                        <option value="Postres personalizados">Postres personalizados</option>
+                        <option value="Otros productos">Otros productos</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="precio">Precio en pesos colombianos</label>
+                    <input type="number"
+                           id="precio"
+                           th:field="*{precio}"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="Ej. 45000"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="archivo">Fotografía del producto</label>
+                    <input type="file"
+                           id="archivo"
+                           name="archivo"
+                           accept="image/jpeg,image/png,image/webp,image/gif">
+                    <span class="ayuda">
+                        Formatos JPG, PNG, WEBP o GIF. Máximo 10 MB.
+                    </span>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion"
+                              th:field="*{descripcion}"
+                              maxlength="500"
+                              placeholder="Describe los ingredientes y características del producto..."></textarea>
+                </div>
+
+                <div class="campo campo-completo">
+                    <label class="disponibilidad">
+                        <input type="checkbox"
+                               th:field="*{disponible}">
+                        Producto disponible para la venta
+                    </label>
+                </div>
+
+                <div class="campo campo-completo">
+                    <button type="submit" class="boton">
+                        Guardar producto
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="admin-panel">
+
+            <h2>Productos registrados</h2>
+
+            <div class="tabla-contenedor">
+
+                <table class="tabla-productos">
+
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Disponibilidad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="producto : ${productos}">
+
+                            <td th:text="${producto.nombre}"></td>
+
+                            <td th:text="${producto.categoria}"></td>
+
+                            <td th:text="${'$' + #numbers.formatDecimal(producto.precio, 0, 'POINT', 0, 'COMMA')}"></td>
+
+                            <td th:text="${producto.disponible ? 'Disponible' : 'Agotado'}"></td>
+
+                            <td>
+                                <form th:action="@{/admin/productos/eliminar/{id}(id=${producto.id})}"
+                                      method="post"
+                                      onsubmit="return confirm('¿Seguro que deseas eliminar este producto?');">
+
+                                    <button type="submit" class="boton-eliminar">
+                                        Eliminar
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(productos)}">
+                            <td colspan="5" class="sin-productos">
+                                Todavía no hay productos registrados.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>M Y V CAKES</h3>
+        <p>Endulzamos tus mejores momentos.</p>
+        <p>© 2026 M Y V CAKES. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

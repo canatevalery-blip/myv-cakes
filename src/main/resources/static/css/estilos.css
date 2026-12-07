@@ -1,0 +1,514 @@
+
+/* =========================================
+   M Y V CAKES - ESTILOS COMPLETOS
+   ========================================= */
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #fffaf7;
+    color: #49352f;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+
+/* ENCABEZADO */
+
+header {
+    width: 100%;
+    min-height: 85px;
+    padding: 18px 8%;
+    background-color: #fffaf7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(85, 55, 48, 0.07);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a45c68;
+    letter-spacing: 3px;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+nav a {
+    color: #654b43;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #c07885;
+}
+
+
+/* PORTADA */
+
+.portada {
+    min-height: 510px;
+    padding: 100px 12%;
+    background: linear-gradient(
+        135deg,
+        #f8e5e4,
+        #fdf1e9,
+        #f4dadd
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.etiqueta-portada,
+.subtitulo {
+    color: #a45c68;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.portada h1 {
+    max-width: 850px;
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: normal;
+    line-height: 1.2;
+    color: #844d56;
+    margin: 20px 0;
+}
+
+.portada p {
+    max-width: 650px;
+    font-size: 17px;
+    color: #705750;
+    margin-bottom: 32px;
+}
+
+
+/* BOTONES */
+
+.boton {
+    display: inline-block;
+    background-color: #a85e6b;
+    color: #ffffff;
+    padding: 15px 32px;
+    border: none;
+    border-radius: 35px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(168, 94, 107, 0.2);
+    transition: all 0.3s ease;
+}
+
+.boton:hover {
+    background-color: #874753;
+    transform: translateY(-3px);
+}
+
+
+/* CATEGORÍAS */
+
+.categorias {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.categorias h2,
+.catalogo h2,
+.nosotros h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: #874f59;
+    margin: 12px 0;
+}
+
+.descripcion-seccion {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #806b63;
+    font-size: 16px;
+}
+
+.contenedor-categorias {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 42px;
+}
+
+.categoria {
+    min-height: 195px;
+    background-color: #ffffff;
+    padding: 27px 18px;
+    border: 1px solid #f1e4df;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(90, 57, 48, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.categoria:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(90, 57, 48, 0.12);
+}
+
+.categoria span {
+    font-size: 35px;
+}
+
+.categoria h3 {
+    font-size: 17px;
+    color: #905661;
+    margin: 12px 0 7px;
+}
+
+.categoria p {
+    font-size: 13px;
+    color: #806e67;
+}
+
+
+/* CATÁLOGO */
+
+.catalogo {
+    padding: 85px 8%;
+    background-color: #fdf2ed;
+    text-align: center;
+}
+
+.contenedor-productos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 45px;
+    text-align: left;
+}
+
+.tarjeta-producto {
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid #f0e3de;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(90, 57, 48, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(90, 57, 48, 0.12);
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 230px;
+    overflow: hidden;
+    background-color: #f7e8e4;
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.imagen-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    background: linear-gradient(135deg, #f8e5e4, #fdf1e9);
+}
+
+.producto-informacion {
+    padding: 22px;
+}
+
+.producto-categoria {
+    color: #a45c68;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.producto-informacion h3 {
+    color: #65443e;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    margin: 9px 0;
+}
+
+.producto-descripcion {
+    min-height: 45px;
+    color: #806e67;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.producto-pie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid #f1e5df;
+    padding-top: 15px;
+}
+
+.producto-precio {
+    color: #874f59;
+    font-size: 20px;
+}
+
+.estado-producto {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.disponible {
+    background-color: #e9f5e9;
+    color: #427347;
+}
+
+.agotado {
+    background-color: #f9e4e1;
+    color: #a34c4c;
+}
+
+.catalogo-vacio {
+    max-width: 500px;
+    margin: 45px auto 0;
+    padding: 45px 25px;
+    background-color: #ffffff;
+    border-radius: 18px;
+    border: 1px solid #f0e3de;
+}
+
+.catalogo-vacio span {
+    font-size: 55px;
+}
+
+.catalogo-vacio h3 {
+    color: #874f59;
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 15px 0 8px;
+}
+
+.catalogo-vacio p {
+    color: #806b63;
+    font-size: 14px;
+}
+
+
+/* NOSOTROS */
+
+.nosotros {
+    padding: 85px 12%;
+    background-color: #f9e9e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 50px;
+    text-align: center;
+}
+
+.nosotros-contenido {
+    max-width: 750px;
+}
+
+.nosotros h2 {
+    margin-bottom: 20px;
+}
+
+.nosotros p {
+    color: #705750;
+    line-height: 1.9;
+}
+
+.nosotros-decoracion {
+    font-size: 85px;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #553d37;
+    color: #fff8f4;
+    text-align: center;
+    padding: 45px 20px 25px;
+}
+
+footer h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #ead8d1;
+    margin: 8px 0;
+}
+
+.footer-linea {
+    max-width: 500px;
+    height: 1px;
+    background-color: #80645b;
+    margin: 25px auto;
+}
+
+.copyright {
+    font-size: 12px;
+}
+
+
+/* RESPONSIVE: TABLETAS */
+
+@media (max-width: 950px) {
+
+    header {
+        padding: 18px 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .contenedor-categorias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contenedor-productos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* RESPONSIVE: CELULARES */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        padding: 18px 15px;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 17px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .portada {
+        min-height: 410px;
+        padding: 70px 20px;
+    }
+
+    .portada h1 {
+        font-size: 38px;
+    }
+
+    .portada p {
+        font-size: 15px;
+    }
+
+    .categorias,
+    .catalogo {
+        padding: 60px 18px;
+    }
+
+    .categorias h2,
+    .catalogo h2,
+    .nosotros h2 {
+        font-size: 30px;
+    }
+
+    .contenedor-categorias,
+    .contenedor-productos {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .categoria {
+        min-height: 175px;
+    }
+
+    .producto-imagen {
+        height: 240px;
+    }
+
+    .nosotros {
+        padding: 60px 22px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nosotros-decoracion {
+        font-size: 65px;
+    }
+
+    footer {
+        padding: 35px 15px 20px;
+    }
+}

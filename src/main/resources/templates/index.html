@@ -1,0 +1,1048 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>M Y V CAKES | Pastelería artesanal</title>
+
+    <meta name="description"
+          content="Descubre las tortas y postres artesanales de M Y V CAKES.">
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+
+    <style>
+        .carrito-acceso {
+            background: #874f59;
+            color: white !important;
+            padding: 10px 17px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .carrito-acceso:hover,
+        .boton-agregar:hover {
+            background: #6f3d47;
+        }
+
+        .boton-agregar {
+            background: #874f59;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 16px;
+            width: 100%;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .boton-agregar:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .carrito-seccion {
+            padding: 65px 7%;
+            background: #fff8f5;
+        }
+
+        .carrito-contenedor {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .carrito-contenedor h2 {
+            color: #874f59;
+            font-family: Georgia, serif;
+            margin-bottom: 15px;
+        }
+
+        .carrito-descripcion {
+            color: #806b63;
+            margin-bottom: 30px;
+        }
+
+        .carrito-vacio {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            color: #806b63;
+        }
+
+        .carrito-vacio span {
+            font-size: 45px;
+        }
+
+        .carrito-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .carrito-producto {
+            background: white;
+            padding: 18px;
+            border-radius: 13px;
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 3px 12px rgba(90, 57, 48, 0.06);
+        }
+
+        .carrito-producto h3 {
+            color: #654b43;
+            margin-bottom: 5px;
+        }
+
+        .carrito-producto p {
+            color: #874f59;
+            font-weight: bold;
+        }
+
+        .cantidad-controles {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cantidad-controles button {
+            border: none;
+            background: #f8e8e5;
+            color: #874f59;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .boton-quitar {
+            border: none;
+            background: transparent;
+            color: #a94c4c;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .carrito-total {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            margin-top: 20px;
+            text-align: right;
+        }
+
+        .carrito-total strong {
+            color: #874f59;
+            font-size: 24px;
+        }
+
+        .boton-vaciar {
+            background: transparent;
+            color: #a94c4c;
+            border: 1px solid #a94c4c;
+            border-radius: 8px;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .pedido-panel {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-top: 30px;
+            box-shadow: 0 4px 18px rgba(90, 57, 48, 0.07);
+        }
+
+        .pedido-panel h3 {
+            color: #874f59;
+            margin-bottom: 20px;
+        }
+
+        .pedido-formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .pedido-campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pedido-campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        .pedido-campo label {
+            color: #654b43;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .pedido-campo input,
+        .pedido-campo textarea,
+        .pedido-campo select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #eadbd6;
+            border-radius: 9px;
+            background: #fffaf7;
+            color: #49352f;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .pedido-campo textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .opciones-radio {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .opciones-radio label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+        }
+
+        .instruccion-nequi {
+            background: #fdf0ed;
+            color: #654b43;
+            padding: 15px;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .boton-whatsapp {
+            background: #248c55;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 16px 22px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        .boton-whatsapp:hover {
+            background: #176b40;
+        }
+
+        .boton-whatsapp:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .aviso-pedido {
+            color: #806b63;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        .mensaje-carrito {
+            background: #e8f5e9;
+            color: #28633b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        @media (max-width: 650px) {
+            .carrito-producto {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .pedido-formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .pedido-campo.completo {
+                grid-column: auto;
+            }
+
+            .pedido-panel {
+                padding: 20px;
+            }
+
+            .carrito-seccion {
+                padding: 45px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" th:href="@{/}">M Y V CAKES</a>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#carrito" class="carrito-acceso">
+            🛒 Carrito (<span id="cantidad-carrito">0</span>)
+        </a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PORTADA -->
+    <section class="portada" id="inicio">
+        <span class="etiqueta-portada">PASTELERÍA ARTESANAL</span>
+
+        <h1>Un dulce momento comienza aquí</h1>
+
+        <p>
+            Creamos deliciosos momentos con productos preparados
+            con amor, dedicación y mucho sabor.
+        </p>
+
+        <a href="#catalogo" class="boton">
+            Descubrir nuestros productos
+        </a>
+    </section>
+
+    <!-- CATEGORÍAS -->
+    <section class="categorias" id="categorias">
+
+        <span class="subtitulo">NUESTRO MUNDO DULCE</span>
+        <h2>Descubre nuestras categorías</h2>
+
+        <p class="descripcion-seccion">
+            Tenemos algo delicioso para cada ocasión.
+        </p>
+
+        <div class="contenedor-categorias">
+
+            <a class="categoria" href="#catalogo">
+                <span>🎂</span>
+                <h3>Tortas</h3>
+                <p>Para celebrar momentos especiales.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🍰</span>
+                <h3>Postres individuales</h3>
+                <p>Pequeños antojos llenos de sabor.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🧁</span>
+                <h3>Cupcakes</h3>
+                <p>Pequeñas creaciones dulces.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🍓</span>
+                <h3>Cheesecakes</h3>
+                <p>Suaves y cremosos.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🍪</span>
+                <h3>Galletas y brownies</h3>
+                <p>Perfectos para tus antojos.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🍮</span>
+                <h3>Tres leches</h3>
+                <p>Un clásico irresistible.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🎀</span>
+                <h3>Postres personalizados</h3>
+                <p>Creaciones para tus celebraciones.</p>
+            </a>
+
+            <a class="categoria" href="#catalogo">
+                <span>🍫</span>
+                <h3>Otros productos</h3>
+                <p>Más delicias para compartir.</p>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalogo" id="catalogo">
+
+        <span class="subtitulo">HECHOS PARA DISFRUTAR</span>
+        <h2>Nuestros productos</h2>
+
+        <p class="descripcion-seccion">
+            Explora nuestras preparaciones y encuentra tu favorita.
+        </p>
+
+        <div class="contenedor-productos">
+
+            <article class="tarjeta-producto"
+                     th:each="producto : ${productos}">
+
+                <div class="producto-imagen">
+
+                    <img th:if="${producto.imagen != null and !#strings.isEmpty(producto.imagen)}"
+                         th:src="@{${producto.imagen}}"
+                         th:alt="${producto.nombre}">
+
+                    <div class="imagen-placeholder"
+                         th:if="${producto.imagen == null or #strings.isEmpty(producto.imagen)}">
+                        🍰
+                    </div>
+
+                </div>
+
+                <div class="producto-informacion">
+
+                    <span class="producto-categoria"
+                          th:text="${producto.categoria}">
+                        Categoría
+                    </span>
+
+                    <h3 th:text="${producto.nombre}">
+                        Nombre del producto
+                    </h3>
+
+                    <p class="producto-descripcion"
+                       th:text="${producto.descripcion}">
+                        Descripción del producto.
+                    </p>
+
+                    <div class="producto-pie">
+
+                        <strong class="producto-precio"
+                                th:text="${'$' + #numbers.formatDecimal(producto.precio, 0, 'POINT', 0, 'COMMA')}">
+                            $0
+                        </strong>
+
+                        <span class="estado-producto"
+                              th:classappend="${producto.disponible} ? ' disponible' : ' agotado'"
+                              th:text="${producto.disponible} ? 'Disponible' : 'Agotado'">
+                            Disponible
+                        </span>
+
+                    </div>
+
+                    <button type="button"
+                            class="boton-agregar"
+                            th:if="${producto.disponible}"
+                            th:attr="data-id=${producto.id},
+                                     data-nombre=${producto.nombre},
+                                     data-precio=${producto.precio}"
+                            onclick="agregarAlCarrito(this)">
+                        Agregar al carrito 🛒
+                    </button>
+
+                    <button type="button"
+                            class="boton-agregar"
+                            th:unless="${producto.disponible}"
+                            disabled>
+                        Producto agotado
+                    </button>
+
+                </div>
+            </article>
+
+        </div>
+
+        <div class="catalogo-vacio"
+             th:if="${#lists.isEmpty(productos)}">
+
+            <span>🧁</span>
+            <h3>Estamos preparando algo delicioso</h3>
+            <p>Pronto encontrarás aquí nuestras creaciones.</p>
+
+        </div>
+    </section>
+
+    <!-- CARRITO -->
+    <section class="carrito-seccion" id="carrito">
+
+        <div class="carrito-contenedor">
+
+            <span class="subtitulo">TU SELECCIÓN</span>
+
+            <h2>Tu carrito de compras 🛒</h2>
+
+            <p class="carrito-descripcion">
+                Revisa tus productos antes de realizar tu pedido.
+            </p>
+
+            <div id="mensaje-carrito" class="mensaje-carrito"></div>
+
+            <div id="carrito-vacio" class="carrito-vacio">
+                <span>🧁</span>
+                <h3>Tu carrito está esperando algo delicioso</h3>
+                <p>Agrega tus productos favoritos para comenzar.</p>
+                <a href="#catalogo" class="boton">Ver productos</a>
+            </div>
+
+            <div id="carrito-contenido" style="display: none;">
+
+                <div id="carrito-lista" class="carrito-lista"></div>
+
+                <div class="carrito-total">
+                    <p>Total de tu compra</p>
+                    <strong id="total-carrito">$0</strong>
+                    <br>
+
+                    <button type="button"
+                            class="boton-vaciar"
+                            onclick="vaciarCarrito()">
+                        Vaciar carrito
+                    </button>
+                </div>
+
+                <!-- FORMULARIO DEL PEDIDO -->
+                <div class="pedido-panel">
+
+                    <h3>Información para tu pedido</h3>
+
+                    <form id="formulario-pedido" class="pedido-formulario">
+
+                        <div class="pedido-campo">
+                            <label for="nombre-cliente">Nombre completo</label>
+                            <input type="text"
+                                   id="nombre-cliente"
+                                   maxlength="100"
+                                   required
+                                   placeholder="Tu nombre">
+                        </div>
+
+                        <div class="pedido-campo">
+                            <label for="telefono-cliente">Número de celular</label>
+                            <input type="tel"
+                                   id="telefono-cliente"
+                                   maxlength="20"
+                                   required
+                                   placeholder="Tu número de contacto">
+                        </div>
+
+                        <div class="pedido-campo completo">
+                            <label>¿Cómo deseas recibir tu pedido?</label>
+
+                            <div class="opciones-radio">
+
+                                <label>
+                                    <input type="radio"
+                                           name="entrega"
+                                           value="Domicilio"
+                                           checked
+                                           onchange="actualizarEntrega()">
+                                    Domicilio
+                                </label>
+
+                                <label>
+                                    <input type="radio"
+                                           name="entrega"
+                                           value="Recoger en el local"
+                                           onchange="actualizarEntrega()">
+                                    Recoger en el local
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <div class="pedido-campo completo" id="campo-direccion">
+                            <label for="direccion-cliente">Dirección de entrega</label>
+
+                            <input type="text"
+                                   id="direccion-cliente"
+                                   maxlength="200"
+                                   placeholder="Barrio, calle, número y apartamento">
+                        </div>
+
+                        <div class="pedido-campo completo">
+                            <label for="fecha-pedido">Fecha deseada para el pedido</label>
+
+                            <input type="date"
+                                   id="fecha-pedido"
+                                   required>
+                        </div>
+
+                        <div class="pedido-campo completo">
+                            <label for="metodo-pago">Método de pago</label>
+
+                            <select id="metodo-pago" required
+                                    onchange="actualizarMetodoPago">
+
+                                <option value="Nequi">Transferencia por Nequi</option>
+                                <option value="Contraentrega">Pago al recibir o recoger</option>
+
+                            </select>
+                        </div>
+
+                        <div class="pedido-campo completo" id="instruccion-nequi">
+                            <div class="instruccion-nequi">
+                                <strong>Pago por Nequi 💜</strong>
+                                <p>
+                                    Al enviar tu pedido por WhatsApp,
+                                    te compartiremos los datos para realizar
+                                    la transferencia.
+                                </p>
+                                <p>
+                                    Tu pedido quedará pendiente hasta que
+                                    confirmemos el pago.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pedido-campo completo">
+                            <label for="observaciones">Notas adicionales (opcional)</label>
+
+                            <textarea id="observaciones"
+                                      maxlength="500"
+                                      placeholder="Sabores, decoración o indicaciones especiales..."></textarea>
+                        </div>
+
+                        <div class="pedido-campo completo">
+
+                            <button type="submit" class="boton-whatsapp">
+                                Enviar pedido por WhatsApp
+                            </button>
+
+                            <p class="aviso-pedido">
+                                Tu pedido se registrará y después podrás
+                                enviarlo por WhatsApp para confirmar los detalles.
+                            </p>
+
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="nosotros" id="nosotros">
+
+        <div class="nosotros-contenido">
+
+            <span class="subtitulo">CON AMOR PARA TI</span>
+
+            <h2>Más que postres, momentos especiales</h2>
+
+            <p>
+                En M Y V CAKES creemos que cada celebración merece
+                un toque especial. Preparamos nuestras creaciones
+                con dedicación para convertir tus momentos en
+                recuerdos deliciosos.
+            </p>
+
+        </div>
+
+        <div class="nosotros-decoracion">🍓</div>
+
+    </section>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer id="contacto">
+
+    <h3>M Y V CAKES</h3>
+
+    <p>Endulzamos tus mejores momentos.</p>
+
+    <p>Gracias por elegirnos y apoyar nuestro emprendimiento.</p>
+
+    <p>
+        Pedidos por WhatsApp:
+        <a href="https://wa.me/573126200064" target="_blank">
+            312 620 0064
+        </a>
+    </p>
+
+    <div class="footer-linea"></div>
+
+    <p class="copyright">
+        © 2026 M Y V CAKES. Todos los derechos reservados.
+    </p>
+
+</footer>
+
+<script>
+
+    // Datos del negocio
+    const WHATSAPP_NEGOCIO = "573126200064";
+
+    // Recuperar carrito guardado
+    let carrito = [];
+
+    try {
+        carrito = JSON.parse(localStorage.getItem("myvCarrito")) || [];
+    } catch (error) {
+        carrito = [];
+    }
+
+    // Formato de dinero colombiano
+    function formatoPesos(valor) {
+        return new Intl.NumberFormat("es-CO", {
+            style: "currency",
+            currency: "COP",
+            maximumFractionDigits: 0
+        }).format(valor);
+    }
+
+    // Guardar carrito
+    function guardarCarrito() {
+        localStorage.setItem("myvCarrito", JSON.stringify(carrito));
+    }
+
+    // Mostrar mensaje
+    function mostrarMensaje(texto) {
+        const mensaje = document.getElementById("mensaje-carrito");
+        mensaje.textContent = texto;
+        mensaje.style.display = "block";
+
+        setTimeout(() => {
+            mensaje.style.display = "none";
+        }, 2500);
+    }
+
+    // Agregar producto
+    function agregarAlCarrito(boton) {
+
+        const id = String(boton.dataset.id);
+        const nombre = boton.dataset.nombre;
+        const precio = Number(boton.dataset.precio);
+
+        const existente = carrito.find(producto => producto.id === id);
+
+        if (existente) {
+            existente.cantidad++;
+        } else {
+            carrito.push({
+                id: id,
+                nombre: nombre,
+                precio: precio,
+                cantidad: 1
+            });
+        }
+
+        guardarCarrito();
+        mostrarCarrito();
+        mostrarMensaje(nombre + " se agregó a tu carrito.");
+    }
+
+    // Mostrar carrito
+    function mostrarCarrito() {
+
+        const lista = document.getElementById("carrito-lista");
+        const vacio = document.getElementById("carrito-vacio");
+        const contenido = document.getElementById("carrito-contenido");
+
+        lista.innerHTML = "";
+
+        let cantidadTotal = 0;
+        let total = 0;
+
+        carrito.forEach((producto, indice) => {
+
+            cantidadTotal += producto.cantidad;
+            total += producto.precio * producto.cantidad;
+
+            const fila = document.createElement("div");
+            fila.className = "carrito-producto";
+
+            const informacion = document.createElement("div");
+
+            const nombre = document.createElement("h3");
+            nombre.textContent = producto.nombre;
+
+            const precio = document.createElement("p");
+            precio.textContent = formatoPesos(
+                producto.precio * producto.cantidad
+            );
+
+            informacion.appendChild(nombre);
+            informacion.appendChild(precio);
+
+            const controles = document.createElement("div");
+            controles.className = "cantidad-controles";
+
+            const menos = document.createElement("button");
+            menos.type = "button";
+            menos.textContent = "−";
+            menos.setAttribute("aria-label", "Disminuir cantidad");
+            menos.onclick = () => cambiarCantidad(indice, -1);
+
+            const cantidad = document.createElement("span");
+            cantidad.textContent = producto.cantidad;
+
+            const mas = document.createElement("button");
+            mas.type = "button";
+            mas.textContent = "+";
+            mas.setAttribute("aria-label", "Aumentar cantidad");
+            mas.onclick = () => cambiarCantidad(indice, 1);
+
+            controles.appendChild(menos);
+            controles.appendChild(cantidad);
+            controles.appendChild(mas);
+
+            const quitar = document.createElement("button");
+            quitar.type = "button";
+            quitar.className = "boton-quitar";
+            quitar.textContent = "Eliminar";
+            quitar.onclick = () => eliminarProducto(indice);
+
+            fila.appendChild(informacion);
+            fila.appendChild(controles);
+            fila.appendChild(quitar);
+
+            lista.appendChild(fila);
+        });
+
+        document.getElementById("cantidad-carrito").textContent = cantidadTotal;
+        document.getElementById("total-carrito").textContent = formatoPesos(total);
+
+        if (carrito.length === 0) {
+            vacio.style.display = "block";
+            contenido.style.display = "none";
+        } else {
+            vacio.style.display = "none";
+            contenido.style.display = "block";
+        }
+    }
+
+    // Cambiar cantidad
+    function cambiarCantidad(indice, cambio) {
+
+        carrito[indice].cantidad += cambio;
+
+        if (carrito[indice].cantidad <= 0) {
+            carrito.splice(indice, 1);
+        }
+
+        guardarCarrito();
+        mostrarCarrito();
+    }
+
+    // Eliminar producto
+    function eliminarProducto(indice) {
+        carrito.splice(indice, 1);
+        guardarCarrito();
+        mostrarCarrito();
+    }
+
+    // Vaciar carrito
+    function vaciarCarrito() {
+
+        if (confirm("¿Deseas eliminar todos los productos del carrito?")) {
+            carrito = [];
+            guardarCarrito();
+            mostrarCarrito();
+        }
+    }
+
+    // Mostrar u ocultar dirección
+    function actualizarEntrega() {
+
+        const entrega = document.querySelector(
+            'input[name="entrega"]:checked'
+        ).value;
+
+        const campo = document.getElementById("campo-direccion");
+        const direccion = document.getElementById("direccion-cliente");
+
+        if (entrega === "Domicilio") {
+            campo.style.display = "flex";
+            direccion.required = true;
+        } else {
+            campo.style.display = "none";
+            direccion.required = false;
+            direccion.value = "";
+        }
+    }
+
+    // Mostrar instrucciones de pago
+    function actualizarMetodoPago() {
+
+        const metodo = document.getElementById("metodo-pago").value;
+        const instrucciones = document.getElementById("instruccion-nequi");
+
+        instrucciones.style.display =
+            metodo === "Nequi" ? "block" : "none";
+    }
+
+    // Enviar pedido al servidor y abrir WhatsApp
+    document.getElementById("formulario-pedido")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (carrito.length === 0) {
+                alert("Primero debes agregar productos al carrito.");
+                return;
+            }
+
+            const nombre = document.getElementById("nombre-cliente").value.trim();
+            const telefono = document.getElementById("telefono-cliente").value.trim();
+
+            const entrega = document.querySelector(
+                'input[name="entrega"]:checked'
+            ).value;
+
+            const direccion = document.getElementById("direccion-cliente").value.trim();
+            const fecha = document.getElementById("fecha-pedido").value;
+            const metodo = document.getElementById("metodo-pago").value;
+            const observaciones = document.getElementById("observaciones").value.trim();
+
+            if (entrega === "Domicilio" && direccion === "") {
+                alert("Escribe la dirección de entrega.");
+                return;
+            }
+
+            // Abrir ventana durante el clic para evitar bloqueos del navegador
+            const ventana = window.open("about:blank", "_blank");
+
+            const boton = this.querySelector('button[type="submit"]');
+            boton.disabled = true;
+            boton.textContent = "Registrando pedido...";
+
+            const datosPedido = {
+                nombre: nombre,
+                telefono: telefono,
+                entrega: entrega,
+                direccion: direccion,
+                fecha: fecha,
+                metodoPago: metodo,
+                notas: observaciones,
+                productos: carrito.map(producto => ({
+                    id: Number(producto.id),
+                    cantidad: producto.cantidad
+                }))
+            };
+
+            try {
+
+                const respuesta = await fetch("/pedidos/crear", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(datosPedido)
+                });
+
+                const resultado = await respuesta.json();
+
+                if (!respuesta.ok) {
+                    throw new Error(
+                        resultado.error || "No se pudo registrar el pedido."
+                    );
+                }
+
+                // Crear mensaje de WhatsApp
+                let mensaje =
+                    "¡Hola! Quiero confirmar mi pedido en M Y V CAKES.";
+
+                mensaje += "\nNúmero de pedido: " + resultado.id;
+                mensaje += "\nNombre: " + nombre;
+                mensaje += "\nCelular: " + telefono;
+                mensaje += "\nEntrega: " + entrega;
+
+                if (entrega === "Domicilio") {
+                    mensaje += "\nDirección: " + direccion;
+                }
+
+                mensaje += "\nFecha deseada: " + fecha;
+                mensaje += "\nMétodo de pago: " + metodo;
+
+                mensaje += "\n\nPRODUCTOS:";
+
+                carrito.forEach(producto => {
+                    mensaje += "\n• " + producto.nombre;
+                    mensaje += "\nCantidad: " + producto.cantidad;
+                });
+
+                mensaje += "\n\nTOTAL: " +
+                    formatoPesos(Number(resultado.total));
+
+                if (observaciones !== "") {
+                    mensaje += "\nNotas: " + observaciones;
+                }
+
+                mensaje +=
+                    "\n\nQuedo pendiente de la confirmación. ¡Gracias!";
+
+                const enlace = "https://wa.me/" +
+                    WHATSAPP_NEGOCIO +
+                    "?text=" +
+                    encodeURIComponent(mensaje);
+
+                if (ventana) {
+                    ventana.location.href = enlace;
+                } else {
+                    window.location.href = enlace;
+                }
+
+                // Limpiar carrito solamente después de guardar el pedido
+                carrito = [];
+                guardarCarrito();
+                mostrarCarrito();
+
+                this.reset();
+                actualizarEntrega();
+                actualizarMetodoPago();
+
+            } catch (error) {
+
+                if (ventana) {
+                    ventana.close();
+                }
+
+                alert(error.message);
+
+            } finally {
+
+                boton.disabled = false;
+                boton.textContent = "Enviar pedido por WhatsApp";
+            }
+        });
+
+    // Evitar fechas anteriores al día actual
+    const campoFecha = document.getElementById("fecha-pedido");
+
+    const hoy = new Date();
+
+    const fechaLocal = new Date(
+        hoy.getTime() - hoy.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    campoFecha.min = fechaLocal;
+
+    // Inicializar tienda
+    mostrarCarrito();
+    actualizarEntrega();
+    actualizarMetodoPago();
+
+</script>
+
+</body>
+</html>

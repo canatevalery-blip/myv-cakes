@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi carrito | M Y V CAKES</title>
+
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>M Y V CAKES</h1>
+    <a th:href="@{/}">Seguir comprando</a>
+</header>
+
+<main>
+
+    <h2>Mi carrito 🛒</h2>
+
+    <div th:if="${#lists.isEmpty(detalles)}">
+
+        <h3>Tu carrito está vacío</h3>
+
+        <p>¡Tenemos deliciosas opciones esperándote!</p>
+
+        <a th:href="@{/}">Ver productos</a>
+
+    </div>
+
+    <div th:unless="${#lists.isEmpty(detalles)}">
+
+        <div th:each="detalle : ${detalles}">
+
+            <hr>
+
+            <h3 th:text="${detalle.nombreProducto}"></h3>
+
+            <p>
+                Precio unitario:
+                $<span th:text="${detalle.precioUnitario}"></span>
+            </p>
+
+            <p>
+                Subtotal:
+                $<span th:text="${detalle.subtotal}"></span>
+            </p>
+
+            <form th:action="@{/carrito/actualizar/{id}(id=${detalle.productoId})}"
+                  method="post">
+
+                <label>Cantidad:</label>
+
+                <input type="number"
+                       name="cantidad"
+                       min="1"
+                       th:value="${detalle.cantidad}"
+                       required>
+
+                <button type="submit">Actualizar cantidad</button>
+
+            </form>
+
+            <form th:action="@{/carrito/eliminar/{id}(id=${detalle.productoId})}"
+                  method="post"
+                  onsubmit="return confirmarEliminacion()">
+
+                <button type="submit">Eliminar producto</button>
+
+            </form>
+
+        </div>
+
+        <hr>
+
+        <h2>
+            Total:
+            $<span th:text="${total}"></span>
+        </h2>
+
+        <a th:href="@{/checkout}">Continuar con mi pedido</a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

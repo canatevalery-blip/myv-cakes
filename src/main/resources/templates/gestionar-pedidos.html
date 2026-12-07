@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestionar pedidos | M Y V CAKES</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f7;
+            color: #49343b;
+            padding: 30px 5%;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #a34d70;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-top: 7px;
+            color: #806b73;
+        }
+
+        .volver {
+            background: #a34d70;
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 10px;
+        }
+
+        .pedido {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 18px #0000000c;
+            border: 1px solid #f3dce5;
+        }
+
+        .pedido-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .numero {
+            color: #a34d70;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .estado {
+            background: #fff0d5;
+            color: #96631d;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .dato {
+            background: #fff8fa;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .dato strong {
+            display: block;
+            color: #a34d70;
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .dato span {
+            overflow-wrap: anywhere;
+        }
+
+        h3 {
+            margin: 15px 0 10px;
+            color: #a34d70;
+        }
+
+        .producto {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #f3e7eb;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 19px;
+            font-weight: bold;
+            margin-top: 18px;
+            color: #a34d70;
+        }
+
+        .actualizar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 18px;
+            border-top: 1px solid #f3e7eb;
+        }
+
+        select {
+            flex: 1;
+            min-width: 180px;
+            padding: 12px;
+            border: 1px solid #e7c5d2;
+            border-radius: 9px;
+            background: white;
+            color: #49343b;
+        }
+
+        button {
+            border: none;
+            background: #a34d70;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #873b5b;
+        }
+
+        .vacio {
+            text-align: center;
+            background: white;
+            padding: 45px 20px;
+            border-radius: 15px;
+            color: #806b73;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 4%;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .actualizar {
+                flex-direction: column;
+            }
+
+            .actualizar button,
+            .actualizar select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>Gestión de pedidos</h1>
+        <p>Administra y actualiza los pedidos de M Y V CAKES.</p>
+    </div>
+
+    <a class="volver" href="/admin/productos">Volver al administrador</a>
+</header>
+
+<div th:if="${#lists.isEmpty(pedidos)}" class="vacio">
+    <h2>¡Todavía no hay pedidos!</h2>
+    <p>Cuando un cliente realice un pedido, aparecerá aquí.</p>
+</div>
+
+<div th:each="pedido : ${pedidos}" class="pedido">
+
+    <div class="pedido-cabecera">
+        <span class="numero">
+            Pedido #<span th:text="${pedido.id}"></span>
+        </span>
+
+        <span class="estado" th:text="${pedido.estado}"></span>
+    </div>
+
+    <div class="datos">
+
+        <div class="dato">
+            <strong>Cliente</strong>
+            <span th:text="${pedido.nombreCliente}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Teléfono</strong>
+            <span th:text="${pedido.telefono}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Tipo de entrega</strong>
+            <span th:text="${pedido.tipoEntrega}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Dirección</strong>
+            <span th:text="${pedido.direccion != null ? pedido.direccion : 'Recoge en el local'}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Fecha de entrega</strong>
+            <span th:text="${pedido.fechaEntrega}"></span>
+        </div>
+
+        <div class="dato">
+            <strong>Método de pago</strong>
+            <span th:text="${pedido.metodoPago}"></span>
+        </div>
+
+    </div>
+
+    <h3>Productos solicitados</h3>
+
+    <div th:each="detalle : ${pedido.detalles}" class="producto">
+        <span>
+            <strong th:text="${detalle.nombreProducto}"></strong>
+            x <span th:text="${detalle.cantidad}"></span>
+        </span>
+
+        <span th:text="'$' + ${#numbers.formatDecimal(detalle.subtotal, 1, 'COMMA', 0, 'POINT')}"></span>
+    </div>
+
+    <div th:if="${pedido.notas != null and !pedido.notas.isEmpty()}" class="dato" style="margin-top: 15px;">
+        <strong>Notas del cliente</strong>
+        <span th:text="${pedido.notas}"></span>
+    </div>
+
+    <div class="total">
+        Total:
+        <span th:text="'$' + ${#numbers.formatDecimal(pedido.total, 1, 'COMMA', 0, 'POINT')}"></span>
+    </div>
+
+    <form class="actualizar"
+          th:action="@{/admin/gestionar-pedidos/estado/{id}(id=${pedido.id})}"
+          method="post">
+
+        <select name="estado" required>
+            <option value="PENDIENTE"
+                    th:selected="${pedido.estado == 'PENDIENTE'}">
+                Pendiente
+            </option>
+
+            <option value="CONFIRMADO"
+                    th:selected="${pedido.estado == 'CONFIRMADO'}">
+                Confirmado
+            </option>
+
+            <option value="EN_PREPARACION"
+                    th:selected="${pedido.estado == 'EN_PREPARACION'}">
+                En preparación
+            </option>
+
+            <option value="LISTO"
+                    th:selected="${pedido.estado == 'LISTO'}">
+                Listo
+            </option>
+
+            <option value="ENTREGADO"
+                    th:selected="${pedido.estado == 'ENTREGADO'}">
+                Entregado
+            </option>
+
+            <option value="CANCELADO"
+                    th:selected="${pedido.estado == 'CANCELADO'}">
+                Cancelado
+            </option>
+        </select>
+
+        <button type="submit">Guardar estado</button>
+    </form>
+
+</div>
+
+</body>
+</html>

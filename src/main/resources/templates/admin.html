@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administración | M Y V CAKES</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #fff5f7;
+            color: #49343b;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            padding: 22px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            box-shadow: 0 3px 15px #0000000a;
+        }
+
+        .logo {
+            color: #a34d70;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .salir {
+            text-decoration: none;
+            color: #a34d70;
+            border: 1px solid #a34d70;
+            padding: 10px 17px;
+            border-radius: 9px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .bienvenida {
+            margin-bottom: 30px;
+        }
+
+        .bienvenida h1 {
+            color: #a34d70;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .bienvenida p {
+            color: #806b73;
+            line-height: 1.6;
+        }
+
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .estadistica {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #f1dce4;
+            box-shadow: 0 5px 20px #00000008;
+        }
+
+        .estadistica p {
+            color: #806b73;
+            margin-bottom: 12px;
+        }
+
+        .estadistica h2 {
+            color: #a34d70;
+            font-size: 32px;
+        }
+
+        .seccion-titulo {
+            color: #a34d70;
+            margin-bottom: 18px;
+            font-size: 22px;
+        }
+
+        .opciones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .opcion {
+            background: white;
+            border-radius: 17px;
+            padding: 27px;
+            border: 1px solid #f1dce4;
+            box-shadow: 0 5px 20px #00000008;
+            text-decoration: none;
+            color: inherit;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .opcion:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px #a34d7020;
+        }
+
+        .icono {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .opcion h3 {
+            color: #a34d70;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        .opcion p {
+            color: #806b73;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .abrir {
+            display: inline-block;
+            margin-top: 20px;
+            color: #a34d70;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 15px;
+            color: #987e88;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            main {
+                margin: 30px auto;
+            }
+
+            .bienvenida h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">M Y V CAKES</div>
+    <a class="salir" href="/">Ver tienda</a>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h1>Panel de administración</h1>
+        <p>Bienvenida. Desde aquí puedes administrar tu pastelería y controlar los pedidos de tus clientes.</p>
+    </section>
+
+    <section class="estadisticas">
+
+        <div class="estadistica">
+            <p>Productos registrados</p>
+            <h2 th:text="${totalProductos}">0</h2>
+        </div>
+
+        <div class="estadistica">
+            <p>Pedidos recibidos</p>
+            <h2 th:text="${totalPedidos}">0</h2>
+        </div>
+
+        <div class="estadistica">
+            <p>Pedidos pendientes</p>
+            <h2 th:text="${pedidosPendientes}">0</h2>
+        </div>
+
+    </section>
+
+    <h2 class="seccion-titulo">Administrar mi negocio</h2>
+
+    <section class="opciones">
+
+        <a href="/admin/productos" class="opcion">
+            <div class="icono">🎂</div>
+            <h3>Productos</h3>
+            <p>Agrega nuevas tortas, modifica precios, cambia fotografías y administra la disponibilidad.</p>
+            <span class="abrir">Administrar productos →</span>
+        </a>
+
+        <a href="/admin/gestionar-pedidos" class="opcion">
+            <div class="icono">📦</div>
+            <h3>Pedidos</h3>
+            <p>Consulta los pedidos recibidos, revisa los datos de tus clientes y actualiza su estado.</p>
+            <span class="abrir">Gestionar pedidos →</span>
+        </a>
+
+        <a href="/" class="opcion">
+            <div class="icono">🛍️</div>
+            <h3>Tienda en línea</h3>
+            <p>Visita la página que ven tus clientes y revisa cómo se muestran tus productos.</p>
+            <span class="abrir">Ver tienda →</span>
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    M Y V CAKES · Panel de administración
+</footer>
+
+</body>
+</html>
